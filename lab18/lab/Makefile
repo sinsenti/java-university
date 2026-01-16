@@ -3,6 +3,9 @@ JAVA  = java
 SRC   = NewsItem.java NewsRepository.java NewsServer.java ClientHandler.java NewsClient.java
 CLASSES = $(SRC:.java=.class)
 
+HOST ?= localhost
+PORT ?= 5555
+
 all: compile
 
 compile: $(CLASSES)
@@ -11,10 +14,10 @@ compile: $(CLASSES)
 	$(JAVAC) $<
 
 run-server: compile
-	$(JAVA) NewsServer 5555
+	$(JAVA) NewsServer $(PORT)
 
 run-client: compile
-	$(JAVA) NewsClient localhost 5555
+	$(JAVA) NewsClient $(HOST) $(PORT)
 
 clean:
 	rm -f *.class
