@@ -1,5 +1,19 @@
-/eclipse-workspace/.metadata
-bin
-.class
-*.zip
+# Eclipse workspace-local metadata
+/eclipse-workspace/.metadata/
 /.metadata/
+
+# Compiled classes and build output
+*.class
+**/bin/
+**/out/
+**/target/
+
+# Generated Javadoc
+**/javadoc/
+
+# Generated source archives from the lab Makefiles
+/lab5_v4*/lab5_v4_src.zip
+
+# Notebook checkpoints and OS metadata
+**/.ipynb_checkpoints/
+.DS_Store
