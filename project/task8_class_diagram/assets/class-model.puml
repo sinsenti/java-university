@@ -1,0 +1,67 @@
+@startuml
+skinparam defaultFontName DejaVu Sans
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty methods
+
+title Логическая модель ИС «ЭнергоУчёт»
+
+class "Потребитель" as Consumer <<entity>> {
+  -fullName: String
+  -address: String
+}
+class "ЛицевойСчёт" as Account <<entity>> {
+  -number: String
+  +attachMeter(m: Meter): void
+}
+class "Электросчётчик" as Meter <<entity>> {
+  -factoryNumber: String
+  +addReading(r: Reading): void
+  +findReading(p: YearMonth): Reading [0..1]
+}
+class "Показание" as Reading <<entity>> {
+  -period: YearMonth
+  -takenOn: LocalDate
+  -valueKWh: Decimal
+  +validate(): Boolean
+}
+class "СервисУчёта" as AccountingService <<service>> {
+  +registerConsumer(n: String, f: String, a: String): Account
+  +findAccount(n: String): Account [0..1]
+  +registerMeter(n: String, s: String): Meter
+  +recordReading(n: String, p: YearMonth, d: LocalDate, v: Decimal): Reading
+  +buildReport(n: String, p: YearMonth): ConsumptionReport
+}
+interface "ХранилищеУчёта" as AccountingRepository {
+  +findAccount(n: String): Account [0..1]
+  +hasMeter(s: String): Boolean
+  +save(a: Account): void
+}
+class "ОтчётПотребления" as ConsumptionReport <<read-only>> {
+  -account: Account [1]
+  -period: YearMonth
+  -history: Reading [0..*]
+  -current: Reading [0..1]
+  -previous: Reading [0..1]
+  -/consumptionKWh: Decimal [0..1]
+  -status: String
+}
+
+Consumer "1" -- "1" Account : владеет
+Account "1" -- "0..1" Meter : учитывает
+Meter "1" -- "0..*" Reading : имеет историю
+AccountingService --> "1" AccountingRepository : repository
+AccountingService ..> ConsumptionReport : <<create>>
+
+note right of ConsumptionReport
+  Ссылки на Account и Reading
+  показаны типизированными свойствами.
+  Расход вычисляется, а не хранится отдельно.
+end note
+
+note bottom of AccountingRepository
+  save сохраняет счёт вместе с потребителем,
+  счётчиком и показаниями как одну операцию.
+  Уникальность проверяется также при записи.
+end note
+@enduml

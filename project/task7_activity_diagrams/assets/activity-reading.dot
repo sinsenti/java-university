@@ -1,0 +1,25 @@
+digraph ActivityReading {
+  graph [rankdir=TB, splines=ortho, nodesep=0.26, ranksep=0.31, pad=0.18, bgcolor="white", fontname="DejaVu Sans", fontsize=16, labelloc="t", label="Ввод месячного показания — «ЭнергоУчёт»"];
+  node [fontname="DejaVu Sans", fontsize=11, color="#35516b", fontcolor="#172536", penwidth=1.4, margin="0.12,0.07"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#52667a", fontcolor="#364b60", penwidth=1.1, arrowsize=0.7];
+  start [shape=circle, label="", width=0.20, height=0.20, fixedsize=true, style=filled, fillcolor="#172536", color="#172536"];
+  enter [shape=box, style="rounded,filled", fillcolor="#e5eff8", label="Выбрать счёт, счётчик и месяц;\nввести дату и показание"];
+  validate [shape=box, style="rounded,filled", fillcolor="#e4f3ec", label="Проверить дату, формат,\nнеотрицательность, дубликат\nи последовательность показаний"];
+  valid [shape=diamond, style=filled, fillcolor="#fff3d7", label="Все проверки\nпройдены?"];
+  error [shape=box, style="rounded,filled", fillcolor="#fff0ed", color="#b95b4b", label="Показать причину;\nне менять сохранённые данные"];
+  correct [shape=box, style="rounded,filled", fillcolor="#e5eff8", label="Исправить данные\nи отправить повторно"];
+  save [shape=box, style="rounded,filled", fillcolor="#e4f3ec", label="Сохранить показание"];
+  previous [shape=diamond, style=filled, fillcolor="#fff3d7", label="Есть предыдущее\nпоказание?"];
+  result [shape=box, style="rounded,filled", fillcolor="#e4f3ec", label="Вычислить разность; показать\nподтверждение и расход в кВт·ч"];
+  insufficient [shape=box, style="rounded,filled", fillcolor="#e4f3ec", label="Подтвердить сохранение; показать,\nчто данных для расхода недостаточно"];
+  finish [shape=doublecircle, label="", width=0.24, height=0.24, fixedsize=true, style=filled, fillcolor="white", color="#172536", penwidth=1.7];
+  start -> enter -> validate -> valid;
+  valid -> error [xlabel="нет"];
+  error -> correct -> enter;
+  valid -> save [xlabel="да"];
+  save -> previous;
+  previous -> result [xlabel="да"];
+  previous -> insufficient [xlabel="нет"];
+  result -> finish;
+  insufficient -> finish;
+}

@@ -1,0 +1,24 @@
+digraph CompleteLogicalModel {
+  graph [rankdir=TB, splines=polyline, nodesep=0.75, ranksep=0.80, pad=0.25, bgcolor="white", fontname="DejaVu Sans", fontsize=18, labelloc=t, label="Логическая модель ИС «ЭнергоУчёт»"];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#35516b", fontcolor="#172536", style=filled, fillcolor="#edf5fc", penwidth=1.4, margin="0.16,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#35516b", penwidth=1.3, arrowsize=0.7, labeldistance=1.7];
+
+  Consumer [label="{«entity»\nПотребитель (Consumer)|- fullName: String\l- address: String\l}"];
+  Account [label="{«entity»\nЛицевойСчёт (Account)|- number: String\l|+ attachMeter(m: Meter): void\l}"];
+  Meter [label="{«entity»\nЭлектросчётчик (Meter)|- factoryNumber: String\l|+ addReading(r: Reading): void\l+ findReading(p: YearMonth): Reading [0..1]\l}"];
+  Reading [label="{«entity»\nПоказание (Reading)|- period: YearMonth\l- takenOn: LocalDate\l- valueKWh: Decimal\l|+ validate(): Boolean\l}"];
+  Service [fillcolor="#e4f3ec", label="{«service»\nСервисУчёта (AccountingService)|+ registerConsumer(n, f, a: String): Account\l+ findAccount(n: String): Account [0..1]\l+ registerMeter(n, s: String): Meter\l+ recordReading(n: String, p: YearMonth,\l     d: LocalDate, v: Decimal): Reading\l+ buildReport(n: String, p: YearMonth): ConsumptionReport\l}"];
+  Repository [fillcolor="#fff3db", label="{«interface»\nХранилищеУчёта (AccountingRepository)|+ findAccount(n: String): Account [0..1]\l+ hasMeter(s: String): Boolean\l+ save(a: Account): void\l}"];
+  Report [label="{«read-only»\nОтчётПотребления (ConsumptionReport)|- account: Account [1]\l- period: YearMonth\l- history: Reading [0..*]\l- current: Reading [0..1]\l- previous: Reading [0..1]\l- /consumptionKWh: Decimal [0..1]\l- status: String\l}"];
+
+  Consumer -> Account [dir=none, label="владеет", taillabel="1", headlabel="1"];
+  Account -> Meter [dir=none, label="учитывает", taillabel="1", headlabel="0..1"];
+  Meter -> Reading [dir=none, label="история", taillabel="1", headlabel="0..*"];
+  Service -> Repository [arrowhead=vee, label="repository", headlabel="1"];
+  Service -> Report [style=dashed, arrowhead=vee, label="«create»", constraint=false];
+  Service -> Account [style=dashed, arrowhead=vee, constraint=false];
+  Repository -> Report [style=invis];
+  {rank=same; Consumer; Service;}
+  {rank=same; Account; Repository;}
+  {rank=same; Meter; Report;}
+}

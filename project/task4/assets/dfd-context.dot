@@ -1,0 +1,9 @@
+digraph Context {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.75", ranksep="1.0", splines=true, fontname="DejaVu Sans", fontsize=12, label="DFD уровня 0 — контекст системы", labelloc=t];
+  node [fontname="DejaVu Sans", fontsize=10, color="#35516b", penwidth=1.3, margin="0.16,0.10"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#35516b", penwidth=1.1, arrowsize=0.8];
+  operator [shape=box, style="rounded,filled", fillcolor="#eef4fb", label="Внешняя сущность\nОператор (браузер)"];
+  system [shape=ellipse, style="filled", fillcolor="#dcefe8", width=2.7, height=1.15, label="0\nВеб-приложение\n«ЭнергоУчёт»"];
+  operator -> system [label="Данные веб-форм:\nпотребитель, счётчик, показания\nи запрос отчёта"];
+  system -> operator [label="Веб-страницы:\nкарточки, подтверждения,\nрасход за период и ошибки"];
+}

@@ -1,0 +1,27 @@
+digraph ActivityConsumptionReport {
+  graph [rankdir=TB, splines=ortho, nodesep=0.22, ranksep=0.28, pad=0.18, bgcolor="white", fontname="DejaVu Sans", fontsize=16, labelloc="t", label="Просмотр потребления за месяц — «ЭнергоУчёт»"];
+  node [fontname="DejaVu Sans", fontsize=11, color="#35516b", fontcolor="#172536", penwidth=1.4, margin="0.11,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#52667a", fontcolor="#364b60", penwidth=1.1, arrowsize=0.7];
+  start [shape=circle, label="", width=0.20, height=0.20, fixedsize=true, style=filled, fillcolor="#172536", color="#172536"];
+  query [shape=box, style="rounded,filled", fillcolor="#e5eff8", label="Указать номер счёта и месяц;\nзапросить отчёт"];
+  lookup [shape=box, style="rounded,filled", fillcolor="#e4f3ec", label="Найти счёт и загрузить\nсвязанные данные"];
+  found [shape=diamond, style=filled, fillcolor="#fff3d7", label="Счёт\nнайден?"];
+  no_account [shape=box, style="rounded,filled", fillcolor="#fff0ed", color="#b95b4b", label="Сообщить:\nсчёт не найден"];
+  has_current [shape=diamond, style=filled, fillcolor="#fff3d7", label="Показание за\nмесяц есть?"];
+  no_current [shape=box, style="rounded,filled", fillcolor="#e4f3ec", label="Показать карточку и историю;\nотметить отсутствие показания"];
+  has_previous [shape=diamond, style=filled, fillcolor="#fff3d7", label="Есть предыдущее\nпоказание?"];
+  insufficient [shape=box, style="rounded,filled", fillcolor="#e4f3ec", label="Показать историю;\nрасход вычислить нельзя"];
+  show_report [shape=box, style="rounded,filled", fillcolor="#e4f3ec", label="Вычислить расход; показать ФИО,\nадрес, счётчик и историю"];
+  finish [shape=doublecircle, label="", width=0.24, height=0.24, fixedsize=true, style=filled, fillcolor="white", color="#172536", penwidth=1.7];
+  start -> query -> lookup -> found;
+  found -> no_account [xlabel="нет"];
+  no_account -> finish;
+  found -> has_current [xlabel="да"];
+  has_current -> no_current [xlabel="нет"];
+  no_current -> finish;
+  has_current -> has_previous [xlabel="да"];
+  has_previous -> insufficient [xlabel="нет"];
+  insufficient -> finish;
+  has_previous -> show_report [xlabel="да"];
+  show_report -> finish;
+}

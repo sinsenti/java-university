@@ -1,0 +1,13 @@
+digraph ApplicationClasses {
+  graph [rankdir=TB, splines=polyline, nodesep=0.45, ranksep=0.55, pad=0.22, bgcolor="white"];
+  node [shape=record, fontname="DejaVu Sans", fontsize=12, color="#35516b", fontcolor="#172536", style=filled, penwidth=1.4, margin="0.16,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#35516b", penwidth=1.3, arrowsize=0.8];
+
+  Service [fillcolor="#e4f3ec", label="{«service»\nСервисУчёта (AccountingService)|+ registerConsumer(n, f, a: String): Account\l+ findAccount(n: String): Account [0..1]\l+ registerMeter(n, s: String): Meter\l+ recordReading(n: String, p: YearMonth,\l     d: LocalDate, v: Decimal): Reading\l+ buildReport(n: String, p: YearMonth): ConsumptionReport\l}"];
+  Repository [fillcolor="#fff3db", label="{«interface»\nХранилищеУчёта (AccountingRepository)|+ findAccount(n: String): Account [0..1]\l+ hasMeter(s: String): Boolean\l+ save(a: Account): void\l}"];
+  Report [fillcolor="#edf5fc", label="{«read-only»\nОтчётПотребления (ConsumptionReport)|- account: Account [1]\l- period: YearMonth\l- history: Reading [0..*]\l- current: Reading [0..1]\l- previous: Reading [0..1]\l- /consumptionKWh: Decimal [0..1]\l- status: String\l}"];
+
+  Service -> Repository [style=solid, arrowhead=vee, headlabel="1", label="repository"];
+  Service -> Report [style=dashed, arrowhead=vee, label="«create»"];
+  Repository -> Report [style=invis, weight=4];
+}

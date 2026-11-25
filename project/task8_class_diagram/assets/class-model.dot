@@ -1,0 +1,14 @@
+digraph DomainClasses {
+  graph [rankdir=TB, splines=polyline, nodesep=0.65, ranksep=0.70, pad=0.22, bgcolor="white"];
+  node [shape=record, fontname="DejaVu Sans", fontsize=12, color="#35516b", fontcolor="#172536", style=filled, fillcolor="#edf5fc", penwidth=1.4, margin="0.16,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#35516b", penwidth=1.4, dir=none, labeldistance=1.6, labelangle=30];
+
+  Consumer [label="{«entity»\nПотребитель (Consumer)|- fullName: String\l- address: String\l}"];
+  Account [label="{«entity»\nЛицевойСчёт (Account)|- number: String\l|+ attachMeter(m: Meter): void\l}"];
+  Meter [label="{«entity»\nЭлектросчётчик (Meter)|- factoryNumber: String\l|+ addReading(r: Reading): void\l+ findReading(p: YearMonth): Reading [0..1]\l}"];
+  Reading [label="{«entity»\nПоказание (Reading)|- period: YearMonth\l- takenOn: LocalDate\l- valueKWh: Decimal\l|+ validate(): Boolean\l}"];
+
+  Consumer -> Account [label="владеет", taillabel="1", headlabel="1"];
+  Account -> Meter [label="учитывает", taillabel="1", headlabel="0..1"];
+  Meter -> Reading [label="имеет историю", taillabel="1", headlabel="0..*"];
+}
